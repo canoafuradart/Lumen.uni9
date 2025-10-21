@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen - Pesquisa Acadêmica</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4B56D2;
+      --secondary: #fff;
+      --bg: #f9f9fb;
+      --text: #333;
+    }
+    body.dark-mode {
+      --primary: #8C9EFF;
+      --secondary: #222;
+      --bg: #121212;
+      --text: #f9f9fb;
+    }
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.5s, color 0.5s;
+    }
+    header {
+      background: var(--secondary);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background-color 0.5s, border-bottom-color 0.5s;
+    }
+    header h1 {color: var(--primary); font-size: 22px;}
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {color: var(--primary);}
+    .user-actions {display: flex; align-items: center; gap: 10px;}
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: #f0f2ff;
+      animation: fadeIn 1s ease-in;
+      transition: background-color 0.5s;
+    }
+    .hero h2 {font-size: 38px; margin-bottom: 20px;}
+    .hero p {max-width: 600px; margin: 0 auto 30px; font-size: 18px; color: #666;}
+    .btn {padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: all 0.3s;}
+    .btn-primary {background: var(--primary); color: var(--secondary);}
+    .btn-primary:hover {background: #3740b0; transform: translateY(-2px);}
+    .btn-secondary {background: var(--secondary); color: var(--primary); border: 1px solid var(--primary);}
+    .btn-secondary:hover {background: #eef0ff; transform: translateY(-2px);}
+    .section {padding: 60px 20px; max-width: 1000px; margin: auto; text-align: center;}
+    .section h2 {margin-bottom: 30px; font-size: 28px; color: var(--primary);}
+    .cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;}
+    .card {background: var(--secondary); padding: 25px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s, background-color 0.5s;}
+    .card:hover {transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.15);}
+    .card i {font-size: 30px; color: var(--primary); margin-bottom: 15px;}
+    form input, form textarea {width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;}
+    footer {background: var(--primary); color: var(--secondary); text-align: center; padding: 20px; margin-top: 40px;}
+    @keyframes fadeIn {from {opacity: 0; transform: translateY(20px);} to {opacity: 1; transform: translateY(0);}}
+    @media (max-width: 768px) {nav {display: none;} header {justify-content: center;} .hero h2 {font-size: 28px;}}
+    .dropdown {position: relative; display: inline-block;}
+    .dropbtn {background: none; border: none; font-size: 20px; color: var(--text); cursor: pointer; padding: 10px;}
+    .dropbtn:hover {color: var(--primary);}
+    .dropdown-content {display: none; position: absolute; background-color: #f9f9f9; min-width: 180px; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); z-index: 1; right: 0; border-radius: 8px; overflow: hidden;}
+    .dropdown-content a {color: black; padding: 12px 16px; text-decoration: none; display: block; font-weight: normal;}
+    .dropdown-content a:hover {background-color: #f1f1f1;}
+    .show {display: block;}
+    hr {border: 0; height: 1px; background-color: #ddd; margin: 5px 0;}
+    body.dark-mode header {border-bottom: 1px solid #333;}
+    body.dark-mode .hero {background: #1e1e1e;}
+    body.dark-mode .hero p {color: #aaa;}
+    body.dark-mode .card {background: #222; box-shadow: 0 3px 10px rgba(255,255,255,0.08);}
+    body.dark-mode .card:hover {box-shadow: 0 6px 15px rgba(255,255,255,0.15);}
+    body.dark-mode .dropdown-content {background-color: #2b2b2b;}
+    body.dark-mode .dropdown-content a {color: #fff;}
+    body.dark-mode .dropdown-content a:hover {background-color: #3b3b3b;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-lightbulb"></i> Lumen</h1>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="user-actions">
+      <div class="dropdown">
+        <button class="dropbtn"><i class="fas fa-ellipsis-v"></i></button>
+        <div id="user-menu" class="dropdown-content">
+            <a href="#" id="dark-mode-toggle">Modo Escuro</a>
+            <hr>
+            <a href="#">Sair</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <h2>Bem-vindo ao <span style="color:var(--primary)">Lumen</span></h2>
+    <p>Sua plataforma gratuita para otimizar a pesquisa acadêmica.</p>
+    <button class="btn btn-primary">Iniciar Pesquisa</button>
+    <button id="saiba-mais" class="btn btn-secondary">Saiba Mais</button>
+  </section>
+
+  <section id="sobre" class="section">
+    <h2>Sobre o Lumen</h2>
+    <p>O Lumen nasceu da necessidade de simplificar a vida acadêmica, conectando estudantes e pesquisadores a ferramentas essenciais de forma gratuita.</p>
+  </section>
+
+  <section id="ferramentas" class="section">
+    <h2>Ferramentas Recomendadas</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-search"></i>
+        <h3>Google Acadêmico</h3>
+        <p>Busque artigos, teses, livros e citações.</p>
+        <a href="#">Acessar</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-book-open"></i>
+        <h3>SciELO</h3>
+        <p>Biblioteca eletrônica de periódicos científicos.</p>
+        <a href="#">Acessar</a>
+      </div>
+      <div class="card">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>Periódicos CAPES</h3>
+        <p>Acesso a milhares de periódicos internacionais.</p>
+        <a href="#">Acessar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="section">
+    <h2>Entre em Contato</h2>
+    <form>
+      <input type="text" placeholder="Seu nome" required>
+      <input type="email" placeholder="Seu email" required>
+      <textarea placeholder="Sua mensagem"></textarea>
+      <button class="btn btn-primary">Enviar</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Lumen - Plataforma de Pesquisa Acadêmica</p>
+  </footer>
+
+  <script>
+    document.querySelector('.dropbtn').addEventListener('click', function() {
+        document.getElementById("user-menu").classList.toggle("show");
+    });
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.dropbtn') && !event.target.matches('.dropbtn *')) {
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    }
+
+    document.getElementById('dark-mode-toggle').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.body.classList.toggle('dark-mode');
+    });
+
+    document.getElementById('saiba-mais').addEventListener('click', function() {
+      document.getElementById('sobre').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+
+  <script>
+  (function(){
+    const PROVIDERS = {
+      scholar: "https://scholar.google.com/scholar?q={QUERY}",
+      scielo: "https://search.scielo.org/?q={QUERY}&lang=pt",
+      capes: "https://www-periodicos-capes-gov-br.ez67.periodicos.capes.gov.br/index.php?search={QUERY}"
+    };
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      const form = document.createElement('form');
+      form.innerHTML = `
+        <input id="lumen-search" type="text" placeholder="Digite sua pesquisa acadêmica..." style="padding:12px;width:60%;max-width:400px;border-radius:8px;border:1px solid #ddd;margin-top:20px;">
+        <select id="lumen-provider" style="padding:12px;border-radius:8px;margin-left:10px;">
+          <option value="scholar">Google Acadêmico</option>
+          <option value="scielo">SciELO</option>
+          <option value="capes">Periódicos CAPES</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Pesquisar</button>
+      `;
+      form.style.marginTop = "20px";
+      form.style.textAlign = "center";
+      hero.appendChild(form);
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const query = document.getElementById('lumen-search').value.trim();
+        const provider = document.getElementById('lumen-provider').value;
+        if (!query) return;
+        const url = PROVIDERS[provider].replace("{QUERY}", encodeURIComponent(query));
+        window.open(url, "_blank");
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
